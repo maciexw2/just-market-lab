@@ -1,12 +1,22 @@
 # Just Market Lab
 
-Just Market Lab to aplikacja do nauki analizy szeregów czasowych i eksperymentów z modelami prognozującymi ceny. Pokazuje historię notowań, prognozę z przedziałem niepewności, wyniki testów historycznych oraz najnowsze nagłówki dla wybranego tickera.
+Just Market Lab pokazuje historię notowań wybranego tickera, prognozę regresji grzbietowej i wyniki testów historycznych. Panel modelu przedstawia przedział niepewności na wykresie 3D. Aplikacja wyświetla też nagłówki z Yahoo Finance i układa z nich oraz z metryk krótki briefing.
 
 **Projekt ma wyłącznie charakter edukacyjny i badawczy. Prognozy są szacunkami modelu. Żaden wynik ani komentarz w aplikacji nie stanowi porady finansowej.**
 
+## Zrzuty ekranu
+
+Panel AAPL pokazuje sześć miesięcy historii, prognozę na 14 sesji oraz porównanie błędu modelu z prognozą utrzymującą ostatnią cenę zamknięcia. Oba zrzuty pochodzą z trybu demonstracyjnego i pokazują dane syntetyczne.
+
+![Panel AAPL z wykresem cen, prognozą na 14 sesji i wynikami backtestu](docs/screenshots/dashboard.webp)
+
+Widok modelu pozwala obrócić wykres 3D i porównać przebieg prognozy z dolną i górną granicą przedziału 95%.
+
+![Panel modelu z wykresem 3D i suwakiem obrotu](docs/screenshots/model.webp)
+
 ## Uruchomienie
 
-Wymagania: Node.js 22 lub nowszy oraz npm.
+Użyj Node.js 22 lub nowszego oraz npm.
 
 ```sh
 npm ci
@@ -15,11 +25,23 @@ npm run dev
 
 Otwórz [localhost:3000](http://localhost:3000). Wybierz ticker, okres historii (3M, 6M, 1Y lub 2Y) i horyzont prognozy (7, 14 lub 30 sesji). Przycisk **Model** prowadzi do opisu metody i obracanego wykresu 3D. Przycisk **News** prowadzi do nagłówków i linków do artykułów.
 
+Żeby uruchomić tryb demonstracyjny ze zrzutów, zatrzymaj serwer i uruchom go z ustawieniem `MARKET_DEMO_MODE=true`.
+
+```sh
+MARKET_DEMO_MODE=true npm run dev
+```
+
+W trybie demonstracyjnym aplikacja generuje syntetyczne notowania dla wybranego tickera i pomija pobieranie nagłówków. Domyślny briefing działa na podstawie obliczonych metryk.
+
+### Sprawdzenie typów i uruchomienie wersji produkcyjnej
+
 ```sh
 npm run typecheck
 npm run build
 npm start
 ```
+
+### Zmienne środowiskowe
 
 Opcjonalnie skopiuj `.env.example` do `.env.local` i uruchom serwer ponownie.
 
